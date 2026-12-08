@@ -121,30 +121,18 @@ export const Home = memo(() => {
         <p className={styles['byline']}>
           <span>{t('home.location.place')}</span>
           <span>{t('home.location.since')}</span>
-          <a className={styles['bylineLink']} href="https://github.com/francisdesjardins">
-            {t('home.location.github')}
-          </a>
+          <span className={styles['bylineLinks']}>
+            <a href="https://github.com/francisdesjardins">{t('home.location.github')}</a>
+            <a href="mailto:me@francisdesjardins.ca">{t('home.location.email')}</a>
+          </span>
         </p>
       </header>
 
-      {/*
-        The bio carries its heading for the document outline and not for the eye: "What I build"
-        over a paragraph that says what he builds restates its own content, and the page has one
-        screen to spend.
-      */}
-      <section className={styles['bio']} aria-labelledby="bio-heading">
-        <h2 className={styles['hidden']} id="bio-heading">
-          {t('home.skills.title')}
-        </h2>
-        <p className={styles['lede']}>{t('home.enough')}</p>
-        <p>{t('home.skills.description')}</p>
-        <p>{t('home.skills.habits')}</p>
-        <p>{t('home.skills.thinking')}</p>
-        <p className={styles['quiet']}>{t('home.skills.secondary')}</p>
-      </section>
+      {/* What he does, first: the one paragraph a reader who has thirty seconds reads. */}
+      <p className={styles['statement']}>{t('home.statement')}</p>
 
       <section className={styles['work']} aria-labelledby="work-heading">
-        <h2 className={styles['workHeading']} id="work-heading">
+        <h2 className={styles['sectionHeading']} id="work-heading">
           {t('home.work.title')}
         </h2>
         <p className={styles['workLede']}>{t('home.work.description')}</p>
@@ -195,46 +183,68 @@ export const Home = memo(() => {
             description={t('home.work.dialog.description')}
           />
         </ul>
-        {/*
-          A skill of its own, with Bead as its example. It stands beside the eclipse and not in it:
-          an agent reads it, there is no surface to try, and the four names are the four shadows.
-        */}
-        <aside className={styles['skill']} aria-labelledby="skill-heading">
-          <h3 className={styles['skillName']} id="skill-heading">
-            {/*
-              The skill's own mark, the X of its repository's icon: the stroke that agrees in ink,
-              the one that crosses it in the accent.
-            */}
-            <svg className={styles['skillMark']} viewBox="270 276 486 472" aria-hidden="true">
-              <g className={styles['skillMarkAgree']}>
-                <rect x="302" y="282" width="141" height="14" />
-                <polygon points="340,296 425,296 685,728 600,728" />
-                <rect x="581" y="728" width="141" height="14" />
-              </g>
-              <g className={styles['skillMarkDissent']}>
-                <rect x="619" y="282" width="131" height="16" />
-                <polygon points="642,298 700,298 383,725 323,725" />
-                <rect x="275" y="725" width="131" height="17" />
-              </g>
-            </svg>
-            <a href="https://github.com/francisdesjardins/tenth-man">{t('home.skill.name')}</a>
-          </h3>
-          <div className={styles['skillText']}>
-            <p>{t('home.skill.description')}</p>
-            <p>{t('home.skill.bead')}</p>
-          </div>
-          <details className={styles['more']}>
-            <summary>{t('home.skill.exampleTitle')}</summary>
-            <p>{t('home.skill.example')}</p>
-            <p>
-              <a href="https://github.com/francisdesjardins/bead/blob/main/docs/decisions/0054-a-client-connects-the-loopbacks-names-to-the-loopback-itself-through-no-resolver-and-no-proxy.md#the-tenth-man">
-                {t('home.skill.record')}
-              </a>
-            </p>
-          </details>
-        </aside>
-        <p className={styles['note']}>{t('home.expiry')}</p>
       </section>
+
+      {/*
+        How he works, and beside it the method he published. The maxim leads it: the page opened
+        on it before, and it reads as the reason for the two habits under it.
+      */}
+      <section className={styles['practice']} aria-labelledby="practice-heading">
+        <h2 className={styles['sectionHeading']} id="practice-heading">
+          {t('home.practice.title')}
+        </h2>
+        <blockquote className={styles['maxim']}>
+          <p>{t('home.practice.enough')}</p>
+        </blockquote>
+        <p>{t('home.practice.habits')}</p>
+        <details className={styles['more']}>
+          <summary>{t('home.practice.thinkingTitle')}</summary>
+          <p>{t('home.practice.thinking')}</p>
+        </details>
+        <p className={styles['quiet']}>{t('home.practice.secondary')}</p>
+      </section>
+
+      {/*
+        A skill of its own, with a Bead decision as its example. It stands beside the eclipse and
+        not in it: an agent reads it, there is no surface to try, and the four names are the four
+        shadows.
+      */}
+      <aside className={styles['skill']} aria-labelledby="skill-heading">
+        <h2 className={styles['skillName']} id="skill-heading">
+          {/*
+            The skill's own mark, the X of its repository's icon: the stroke that agrees in ink,
+            the one that crosses it in the accent.
+          */}
+          <svg className={styles['skillMark']} viewBox="270 276 486 472" aria-hidden="true">
+            <g className={styles['skillMarkAgree']}>
+              <rect x="302" y="282" width="141" height="14" />
+              <polygon points="340,296 425,296 685,728 600,728" />
+              <rect x="581" y="728" width="141" height="14" />
+            </g>
+            <g className={styles['skillMarkDissent']}>
+              <rect x="619" y="282" width="131" height="16" />
+              <polygon points="642,298 700,298 383,725 323,725" />
+              <rect x="275" y="725" width="131" height="17" />
+            </g>
+          </svg>
+          <a href="https://github.com/francisdesjardins/tenth-man">{t('home.skill.name')}</a>
+        </h2>
+        <div className={styles['skillText']}>
+          <p>{t('home.skill.description')}</p>
+          <p>{t('home.skill.bead')}</p>
+        </div>
+        <details className={styles['more']}>
+          <summary>{t('home.skill.exampleTitle')}</summary>
+          <p>{t('home.skill.example')}</p>
+          <p>
+            <a href="https://github.com/francisdesjardins/bead/blob/main/docs/decisions/0054-a-client-connects-the-loopbacks-names-to-the-loopback-itself-through-no-resolver-and-no-proxy.md#the-tenth-man">
+              {t('home.skill.record')}
+            </a>
+          </p>
+        </details>
+      </aside>
+
+      <p className={styles['note']}>{t('home.expiry')}</p>
     </main>
   );
 });

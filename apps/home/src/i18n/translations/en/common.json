@@ -1,18 +1,19 @@
 {
   "home": {
     "name": "Francis Desjardins",
-    "enough": "A dependency is easy to add and hard to remove, and most of what one does goes unused. The cost of adding one never arrives on the day you add it.",
+    "statement": "I design and build what sits between a client and a server: communication protocols, real-time client-server layers, interfaces between processes, and the test benches that hold them. Writing code since high school, for a living since 2000.",
     "expiry": "... still under active development",
-    "skills": {
-      "title": "What I build",
-      "description": "Writing code since high school, for a living since 2000. The layer I keep coming back to sits between a client and a server: a proprietary communication protocol, a real-time client-server layer, interfaces between processes, and the test benches that hold them.",
-      "habits": "Two habits came out of it. Cores that reach no framework, with thin bindings over them: plain TypeScript that runs in a browser, a worker or a service, and a test that fails if the core ever reaches a framework. And protocols written down first, then built to the letter in every language that speaks them.",
+    "practice": {
+      "title": "How I work",
+      "enough": "A dependency is easy to add and hard to remove, and most of what one does goes unused. The cost of adding one never arrives on the day you add it.",
+      "habits": "Two habits came out of it. Cores that reach no framework, with thin bindings over them. And protocols written down first, then built to the letter in every language that speaks them.",
+      "thinkingTitle": "Where a library earns its place",
       "thinking": "A state library and a draft engine, to hold a few plain objects, is far more than the job needs: a set of listeners and a shallow compare do the same work, nine kilobytes lighter. Some problems are the other way round — time zones, cryptography, anything whose hard part is the one you have not met yet. Between the two, a library earns its place the day the requirements outgrow what you wrote.",
       "secondary": "Also: a self-declared cat person. The cats have yet to object."
     },
     "work": {
       "title": "What's running",
-      "description": "Four pieces, each with a surface you can try. The names come from an eclipse: the beads of light that break through at its edge, and the three shadows it casts. What they refuse to do is documented as carefully as the rest.",
+      "description": "Four pieces you can try. Their names come from an eclipse: the beads of light that break through at its edge, and the three shadows it casts. Each one documents what it refuses to do.",
       "dialog": {
         "name": "antumbra",
         "description": "Dialog manager on the native top layer. Zero shipped UI: the renderer stays yours. React, Solid and vanilla bindings."
@@ -34,8 +35,8 @@
     },
     "skill": {
       "name": "tenth-man",
-      "description": "An open-source agent skill for Claude Code, Codex and other agents that read skills. A plan agreed on in one conversation shares that conversation’s blind spots, and asking the same agent “are you sure?” gets the same answer. So a fresh agent, given the proposal and the code but not the conversation, is bound to argue that it is wrong. Each objection is checked, then accepted or refused in writing, and the decision stays yours.",
-      "bead": "In Bead, every change that reaches across its TypeScript, C# and Rust implementations goes through it before it is built: 58 of its 60 design decisions keep their table of objections and answers.",
+      "description": "An open-source agent skill for Claude Code, Codex and other agents that read skills. When everyone agrees on a plan, a fresh agent that never saw the conversation is bound to argue that it is wrong. Each objection is checked, then accepted or refused in writing, and the decision stays yours.",
+      "bead": "In Bead, every change across its three implementations goes through it: 58 of its 60 design decisions keep their table of objections and answers.",
       "exampleTitle": "One of them",
       "example": "Bead lets a client send its token without TLS to a server on the same machine, which it recognises by a name such as localhost. The dissenting agent found the way out the plan had missed: a proxy set on the machine. .NET’s default proxy took those connections with their Authorization header, and so did Node’s under its proxy setting, so a token judged safe would have left the machine in clear text. Bead’s own connections to such a host now skip every proxy, and tests on the TypeScript and C# sides hold it: a proxy set on the machine receives nothing.",
       "record": "Decision 0054 and its rounds"
@@ -52,15 +53,16 @@
     "location": {
       "place": "Quebec, Canada",
       "since": "Breathing air since the early eighties",
-      "github": "GitHub"
+      "github": "GitHub",
+      "email": "me@francisdesjardins.ca"
     }
   },
   "seo": {
     "home": {
-      "title": "Francis Desjardins: framework-free libraries, and Bead, a binary call protocol",
-      "description": "Framework-free cores with thin bindings over them: the core is plain TypeScript that runs in a browser, a worker or a service, and the binding is the only part that knows which. Three libraries with no runtime dependencies between them, and Bead, a binary call protocol in TypeScript, C# and Rust.",
-      "ogTitle": "Francis Desjardins: framework-free libraries, and Bead, a binary call protocol",
-      "ogDescription": "A dependency is easy to add and hard to remove, and most of what one does goes unused. Three libraries that ship none, a binary call protocol in three languages, and the measured reason why."
+      "title": "Francis Desjardins: communication protocols and client-server layers",
+      "description": "Communication protocols, real-time client-server layers and the test benches that hold them, by Francis Desjardins: Bead, tenth-man and three framework-free libraries.",
+      "ogTitle": "Francis Desjardins: communication protocols and client-server layers",
+      "ogDescription": "I design and build what sits between a client and a server: communication protocols, real-time client-server layers, interfaces between processes, and the test benches that hold them."
     }
   }
 }

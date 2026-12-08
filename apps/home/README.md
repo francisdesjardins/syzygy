@@ -2,10 +2,11 @@
 
 francisdesjardins.ca — one page, and the door to everything else here.
 
-It is a front door before it is a demo: whoever lands on it should come away knowing who wrote
-these libraries and what they refuse to do. The three entries under _What's running_ link out to
-the playgrounds by capability — `/playground/dialog`, `/playground/boot`, `/playground/design` —
-never by library name.
+It is a front door before it is a demo: whoever lands on it should come away knowing what its
+author builds, and where to see it. Under _What's running_, Bead links to its own domain,
+https://beadproto.dev/, and the three libraries link out to the playgrounds by capability —
+`/playground/dialog`, `/playground/boot`, `/playground/design` — never by library name. The
+tenth-man skill links to its repository.
 
 ```bash
 yarn dev      # :3000
@@ -56,8 +57,7 @@ three layerings, the token tables and the example skins live there, held to WCAG
 workspace's `check:contrast`.
 
 The pairing is the playgrounds' — a Palatino-class serif for display over a grotesque, mono for
-identifiers — on system faces here, because this page is one screen of text and has no reason to
-fetch a font file. The pairing is what makes the three read as siblings; the palettes deliberately
+identifiers. The three faces are fetched once, preloaded by `index.html`. The pairing is what makes the three read as siblings; the palettes deliberately
 do not.
 
 ## The head is the page, for half the readers
@@ -71,10 +71,9 @@ a year.
 English only, because the head has one language and `defaultLng` is `en`. French is checked for
 presence; a translated head would need a server this site does not have.
 
-The structured data is a `@graph`: the person, then umbra, antumbra and penumbra as
-`SoftwareSourceCode` nodes, each pointing at a surface a reader can open. **`codeRepository` is
-absent on purpose** — the repository is private, and a field pointing at a 404 is worse than a
-missing one. It is the one thing waiting on the push.
+The structured data is a `@graph`: the person, then Bead, tenth-man, umbra, antumbra and penumbra
+as `SoftwareSourceCode` nodes, each pointing at a surface a reader can open and at its public
+repository.
 
 The same gate compares `theme-color` and the manifest's two colours against `--app-primary` and
 `--app-bg`, because a colour in a `.json` or a `<meta>` is a palette one layer below where

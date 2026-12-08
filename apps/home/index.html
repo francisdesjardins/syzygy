@@ -21,14 +21,14 @@
       — and `yarn check:head` fails when they drift apart, which is how they came to disagree in the
       first place.
     -->
-    <title>Francis Desjardins: framework-free libraries, and Bead, a binary call protocol</title>
+    <title>Francis Desjardins: communication protocols and client-server layers</title>
     <meta
       name="description"
-      content="Framework-free cores with thin bindings over them: the core is plain TypeScript that runs in a browser, a worker or a service, and the binding is the only part that knows which. Three libraries with no runtime dependencies between them, and Bead, a binary call protocol in TypeScript, C# and Rust."
+      content="Communication protocols, real-time client-server layers and the test benches that hold them, by Francis Desjardins: Bead, tenth-man and three framework-free libraries."
     />
     <meta
       name="keywords"
-      content="Francis Desjardins, framework-agnostic, headless libraries, zero dependencies, bootstrap orchestration, dependency graph, concurrency, cancellation, design tokens, dialog manager, binary RPC protocol, Protocol Buffers, OpenAPI, WebSocket, TypeScript, C#, .NET, Rust, React, Solid, Node, Quebec"
+      content="Francis Desjardins, communication protocols, binary protocol, client-server, real-time, protocol specification, conformance testing, RPC, WebSocket, HTTP, MQTT, Protocol Buffers, Tenth Man, agent skill, framework-agnostic libraries, design tokens, dialog manager, bootstrap orchestration, Quebec"
     />
     <meta name="author" content="Francis Desjardins" />
     <meta name="robots" content="index, follow" />
@@ -40,27 +40,25 @@
     <meta property="og:url" content="https://francisdesjardins.ca/" />
     <meta
       property="og:title"
-      content="Francis Desjardins: framework-free libraries, and Bead, a binary call protocol"
+      content="Francis Desjardins: communication protocols and client-server layers"
     />
     <meta
       property="og:description"
-      content="A dependency is easy to add and hard to remove, and most of what one does goes unused. Three libraries that ship none, a binary call protocol in three languages, and the measured reason why."
+      content="I design and build what sits between a client and a server: communication protocols, real-time client-server layers, interfaces between processes, and the test benches that hold them."
     />
-    <meta property="og:image" content="https://francisdesjardins.ca/og-image.png" />
     <meta property="og:site_name" content="Francis Desjardins" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:url" content="https://francisdesjardins.ca/" />
     <meta
       name="twitter:title"
-      content="Francis Desjardins: framework-free libraries, and Bead, a binary call protocol"
+      content="Francis Desjardins: communication protocols and client-server layers"
     />
     <meta
       name="twitter:description"
-      content="A dependency is easy to add and hard to remove, and most of what one does goes unused. Three libraries that ship none, a binary call protocol in three languages, and the measured reason why."
+      content="I design and build what sits between a client and a server: communication protocols, real-time client-server layers, interfaces between processes, and the test benches that hold them."
     />
-    <meta name="twitter:image" content="https://francisdesjardins.ca/og-image.png" />
 
     <!--
       No canonical here: the page writes its own, `/` or the `?lng=` address it was opened at. A
@@ -75,9 +73,8 @@
     <meta name="geo.country" content="CA" />
 
     <!--
-      Structured data. The person, then the three pieces as their own nodes, each pointing at the
-      surface a reader can actually open — a `codeRepository` would be the obvious field and is
-      deliberately absent until the repository is public, a 404 being worse than a gap.
+      Structured data. The person, then each piece as its own node, pointing at the surface a reader
+      can open and at its public repository.
     -->
     <script type="application/ld+json">
       {
@@ -87,55 +84,89 @@
             "@type": "Person",
             "@id": "https://francisdesjardins.ca/#person",
             "name": "Francis Desjardins",
-            "description": "Builds the blocks other software is built from: framework-free cores with thin bindings over them, the core plain TypeScript that runs in a browser, a worker or a service. Asks how much of a dependency is actually used before adding it, and writes down what a library refuses to do before what it does.",
+            "description": "Designs and builds what sits between a client and a server: communication protocols, real-time client-server layers, interfaces between processes, and the test benches that hold them. Writing code for a living since 2000.",
             "url": "https://francisdesjardins.ca",
             "sameAs": ["https://github.com/francisdesjardins"],
             "knowsAbout": [
+              "Communication protocols",
+              "Binary protocols",
+              "Protocol specification",
+              "Conformance testing",
+              "Real-time client-server systems",
+              "Interprocess communication",
+              "Test benches",
+              "WebSocket",
+              "HTTP",
+              "MQTT",
+              "Protocol Buffers",
               "Software architecture",
-              "Bootstrap orchestration",
-              "Dependency graphs",
-              "Concurrency and cancellation",
               "Framework-agnostic library design",
-              "TypeScript",
-              "Node.js",
-              "React",
-              "Solid",
+              "Concurrency and cancellation",
               "Design tokens",
-              "Accessibility",
-              "Performance engineering",
-              "Developer experience"
+              "Accessibility"
             ],
             "address": {
               "@type": "PostalAddress",
               "addressRegion": "QC",
               "addressCountry": "CA"
-            }
+            },
+            "email": "mailto:me@francisdesjardins.ca"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Bead",
+            "author": {
+              "@id": "https://francisdesjardins.ca/#person"
+            },
+            "url": "https://beadproto.dev/",
+            "codeRepository": "https://github.com/francisdesjardins/bead",
+            "programmingLanguage": ["TypeScript", "C#", "Rust"],
+            "description": "A binary call protocol, specification first. Its TypeScript, C# and Rust implementations play the same conformance files and call each other in CI over WebSocket, HTTP and MQTT 5. A builder generates a typed server and its client from a .proto."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "tenth-man",
+            "author": {
+              "@id": "https://francisdesjardins.ca/#person"
+            },
+            "codeRepository": "https://github.com/francisdesjardins/tenth-man",
+            "license": "https://opensource.org/license/mit",
+            "description": "An agent skill: when everyone agrees on a plan, a fresh agent that never saw the conversation is bound to argue that it is wrong, and each objection is checked and answered in writing before the decision."
           },
           {
             "@type": "SoftwareSourceCode",
             "name": "umbra",
-            "author": { "@id": "https://francisdesjardins.ca/#person" },
+            "author": {
+              "@id": "https://francisdesjardins.ca/#person"
+            },
             "url": "https://francisdesjardins.ca/playground/boot/",
             "programmingLanguage": "TypeScript",
             "runtimePlatform": ["Browser", "Node.js", "Web Worker"],
-            "description": "Bootstrap orchestration over a declared step graph. The core needs no DOM, so one graph boots a page, a worker or a service; parallelism is derived from what each step declares it needs rather than configured."
+            "description": "Bootstrap orchestration over a declared step graph. The core needs no DOM, so one graph boots a page, a worker or a service; parallelism is derived from what each step declares it needs rather than configured.",
+            "codeRepository": "https://github.com/francisdesjardins/syzygy/tree/main/packages/umbra"
           },
           {
             "@type": "SoftwareSourceCode",
             "name": "antumbra",
-            "author": { "@id": "https://francisdesjardins.ca/#person" },
+            "author": {
+              "@id": "https://francisdesjardins.ca/#person"
+            },
             "url": "https://francisdesjardins.ca/playground/dialog/",
             "programmingLanguage": "TypeScript",
             "runtimePlatform": "Browser",
-            "description": "A headless dialog manager on the native top layer. The framework-agnostic core owns the stack, the focus and the scroll lock; React, Solid and vanilla bindings do the rendering, and no UI ships."
+            "description": "A headless dialog manager on the native top layer. The framework-agnostic core owns the stack, the focus and the scroll lock; React, Solid and vanilla bindings do the rendering, and no UI ships.",
+            "codeRepository": "https://github.com/francisdesjardins/syzygy/tree/main/packages/antumbra"
           },
           {
             "@type": "SoftwareSourceCode",
             "name": "penumbra",
-            "author": { "@id": "https://francisdesjardins.ca/#person" },
+            "author": {
+              "@id": "https://francisdesjardins.ca/#person"
+            },
             "url": "https://francisdesjardins.ca/playground/design/",
             "programmingLanguage": "CSS",
-            "description": "The portable half of a design system: a scale with no colour in it, a neutral palette with no brand in it, and a contrast gate over both."
+            "description": "The portable half of a design system: a scale with no colour in it, a neutral palette with no brand in it, and a contrast gate over both.",
+            "codeRepository": "https://github.com/francisdesjardins/syzygy/tree/main/packages/penumbra"
           }
         ]
       }

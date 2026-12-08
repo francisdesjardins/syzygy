@@ -1,14 +1,13 @@
 /*
- * The landing page: one screen, the three shadows an eclipse casts, and the light at its edge;
- * how Bead is made sits under it, past the first screen.
+ * The landing page, in three parts: who he is and what he builds, the four pieces named after an
+ * eclipse, then how he works beside the method he published.
  *
  * Every value is a token, so this file decides where things sit and never what colour they are —
  * the palette is `styles/tokens.skin.css`, which is also where the grounds are measured
  * against the accent each one has to carry.
  *
- * **The page stopped being a card on a ground.** That card was 928px wide holding text that wanted
- * 676, and its two columns were 390px and 644px tall — 254px of nothing under the shorter one, and
- * most of the reason the page ran past a laptop screen.
+ * * The eclipse is the page's one bold surface. Everything around it is type on the page's own
+ * ground: no other card, and the parts kept apart by space rather than rules.
  */
 
 .page {
@@ -16,10 +15,12 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 9fr);
   grid-template-areas:
-    'identity bio'
-    'work work';
+    'identity statement'
+    'work work'
+    'practice skill'
+    'note note';
   align-content: start;
-  gap: var(--app-space-6) var(--app-space-10);
+  gap: var(--app-space-12) var(--app-space-10);
   min-height: 100dvh;
   max-width: 1180px;
   margin: 0 auto;
@@ -29,11 +30,7 @@
 
 /* ── The identity ─────────────────────────────────────────────────────────── */
 
-/*
- * Centred against the writing, because with no title under it the name is two lines against the
- * bio's twelve. Aligned to the top it left a third of the column empty and read as a gap where
- * something had been removed; centred, the space is distributed and reads as margin.
- */
+/* Centred against the statement, so the name's two lines and the statement's five share one middle. */
 .identity {
   grid-area: identity;
   display: flex;
@@ -64,9 +61,7 @@
  * Two facts, one per line, at every width.
  *
  * As one string with a `·` in it, a phone broke the line inside "Breathing air" and split the
- * joke. Letting the two wrap as units fixed that and left the separator leading the second line,
- * which is a mark pointing at nothing. Stacked, no separator is needed at all — and the column
- * this sits in is the short one, so the extra line costs the page nothing.
+ * joke. Stacked, no separator is needed at all.
  */
 .byline {
   display: flex;
@@ -80,61 +75,30 @@
   color: var(--app-text-tertiary);
 }
 
-/* Where the code is: the byline's one link, quiet as the two facts above it. */
-.bylineLink {
+/* Where the code is and how to write to him, quiet as the two facts above them. */
+.bylineLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-1) var(--app-space-4);
   margin-top: var(--app-space-2);
+}
+
+.bylineLinks a {
   color: inherit;
   text-underline-offset: 0.2em;
 }
 
-/* ── The writing ──────────────────────────────────────────────────────────── */
+/* ── What he builds ───────────────────────────────────────────────────────── */
 
-/*
- * One measure for the whole block, not one per paragraph.
- *
- * `--app-measure` is `68ch`, and `ch` is relative to each element's own font size — so three ranks
- * stacked gave three different right edges (836px, 676px, 586px in an 862px box) and read as
- * ragged. The cap sits on the container instead, and every paragraph in it shares one edge.
- */
-.bio {
-  grid-area: bio;
-  display: flex;
-  flex-direction: column;
-  gap: var(--app-space-3);
-  max-width: 62ch;
-  align-self: end;
-}
-
-.bio p {
+.statement {
+  grid-area: statement;
+  align-self: center;
+  max-width: 34em;
   margin: 0;
-  max-width: none;
-  font-size: var(--app-text-md);
-  line-height: var(--app-lh-body);
-  color: var(--app-text-secondary);
-}
-
-.bio .lede {
   font-size: var(--app-text-lg);
-  line-height: var(--app-lh-snug);
+  line-height: var(--app-lh-body);
+  text-wrap: pretty;
   color: var(--app-text);
-}
-
-.bio .quiet {
-  font-size: var(--app-text-sm);
-  font-style: italic;
-  color: var(--app-text-tertiary);
-}
-
-/* For the document outline, not for the eye. */
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* ── The shadows, and the light ──────────────────────────────────────────── */
@@ -146,7 +110,7 @@
   gap: var(--app-space-2);
 }
 
-.workHeading {
+.sectionHeading {
   margin: 0;
   font-family: var(--app-font-display);
   font-size: var(--app-text-lg);
@@ -276,6 +240,15 @@
 }
 
 /*
+ * ! Bead's ink at full strength: dimmed to 82%, white on the light scheme's fuchsia measured 3.9:1,
+ * under WCAG AA's 4.5:1 for text this size. The three shadows' grounds keep their dimmed ink, which
+ * measures above it.
+ */
+.bead .zoneText {
+  opacity: 1;
+}
+
+/*
  * A second way in, for a reader who would rather read the code: ranked above the zone's overlay,
  * or the overlay takes its click for the playground's.
  */
@@ -363,26 +336,59 @@
   border-radius: var(--app-radius-sm);
 }
 
-/* The skill beside the eclipse: drawn in outline on the page's own paper, so it reads as standing
-   apart from the four shadows rather than as a fifth one. */
+/* ── How he works ─────────────────────────────────────────────────────────── */
+
+/*
+ * One measure for the whole column, not one per paragraph: `ch` follows each element's own size,
+ * so a cap on each paragraph gave the maxim, the habits and the cats three right edges.
+ */
+.practice {
+  grid-area: practice;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  max-width: 62ch;
+}
+
+.practice p {
+  margin: 0;
+  font-size: var(--app-text-md);
+  line-height: var(--app-lh-body);
+  color: var(--app-text-secondary);
+}
+
+/* The maxim in the display face: the one line of the page that is an opinion rather than a fact. */
+.maxim {
+  margin: 0;
+}
+
+.practice .maxim p {
+  font-family: var(--app-font-display);
+  font-size: var(--app-text-lg);
+  line-height: var(--app-lh-snug);
+  color: var(--app-text);
+}
+
+.practice .quiet {
+  font-size: var(--app-text-sm);
+  font-style: italic;
+  color: var(--app-text-tertiary);
+}
+
+/* ── The method, published ──────────────────────────────────────────────── */
+
+/* A column of its own beside how he works, on the page's ground like it: the eclipse keeps the
+   only cards, and the X says whose skill this is. */
 .skill {
-  display: grid;
-  grid-template-columns: minmax(11rem, 2fr) minmax(0, 7fr);
-  grid-template-areas:
-    'name text'
-    '. more';
-  align-items: start;
-  gap: var(--app-space-1) var(--app-space-6);
-  margin-top: var(--app-space-2);
-  padding: var(--app-space-4) var(--app-space-5);
-  border: 1px solid var(--app-divider);
-  border-radius: var(--app-radius-lg);
-  background: var(--app-paper);
+  grid-area: skill;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  max-width: 62ch;
   color: var(--app-text-secondary);
 }
 
 .skillName {
-  grid-area: name;
   display: flex;
   align-items: center;
   gap: var(--app-space-3);
@@ -419,21 +425,15 @@
 }
 
 .skillText {
-  grid-area: text;
   display: flex;
   flex-direction: column;
-  gap: var(--app-space-2);
-  max-width: 76ch;
-  font-size: var(--app-text-sm);
-  line-height: var(--app-lh-relaxed);
+  gap: var(--app-space-3);
+  font-size: var(--app-text-md);
+  line-height: var(--app-lh-body);
 }
 
 .skillText p {
   margin: 0;
-}
-
-.skill .more {
-  grid-area: more;
 }
 
 .skill .more a {
@@ -441,7 +441,8 @@
 }
 
 .note {
-  margin: var(--app-space-1) 0 0;
+  grid-area: note;
+  margin: 0;
   font-family: var(--app-font-mono);
   font-size: var(--app-text-xs);
   color: var(--app-text-tertiary);
@@ -476,7 +477,17 @@
 
 .more p {
   margin: var(--app-space-3) 0 0;
+}
+
+/* On a zone's ground the fold's text steps back from the zone's ink; on the page's ground the
+   secondary text colour already does. */
+.zone .more p {
   opacity: 0.88;
+}
+
+/* ! Not on Bead's fuchsia, for the reason its description keeps full ink: 4.3:1 dimmed. */
+.bead .more p {
+  opacity: 1;
 }
 
 .more a {
@@ -490,17 +501,11 @@
   }
 }
 
-/*
- * A short screen gets the same page, tighter.
- *
- * Height, not width: a 1366x768 laptop is as wide as a desktop and 300px shorter, so a width
- * breakpoint cannot see it. Measured at 768 the page ran 10px over and at 720 it ran 58 over; what
- * gives is the padding and the floor under a zone, never a word.
- */
+/* A short screen keeps the page's order and gives back some of its padding and gaps. */
 @media (min-width: 900px) and (max-height: 820px) {
   .page {
-    gap: var(--app-space-4) var(--app-space-10);
-    padding: var(--app-space-6) var(--app-space-8) var(--app-space-5);
+    row-gap: var(--app-space-10);
+    padding-top: var(--app-space-6);
   }
 
   .zone {
@@ -508,33 +513,8 @@
     padding: var(--app-space-4);
   }
 
-  /* The tallest column sets the row, and it is the writing: its leading is the last 14px. */
-  .identity,
-  .bio {
-    gap: var(--app-space-2);
-  }
-
-  .bio p {
-    line-height: var(--app-lh-body);
-  }
-
   .name {
     font-size: clamp(2.25rem, 4.4vw, 3.25rem);
-  }
-}
-
-/*
- * A 720-tall screen gives back its outer padding, and nothing else.
- *
- * French runs about 22px longer than English on this page, which is the whole reason this tier
- * exists: measured without it, English fits 1280x720 with 17px to spare and French misses by 5.
- * Bounded at 740 so a 768 laptop keeps the room it already has, and limited to the padding so the
- * reading rhythm inside the columns is the same on every screen.
- */
-@media (min-width: 900px) and (max-height: 740px) {
-  .page {
-    padding-top: var(--app-space-4);
-    padding-bottom: var(--app-space-4);
   }
 }
 
@@ -545,32 +525,24 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'identity'
-      'bio'
-      'work';
-    gap: var(--app-space-5);
+      'statement'
+      'work'
+      'practice'
+      'skill'
+      'note';
+    gap: var(--app-space-10);
     /* The language and theme switches are fixed in the top corners, 40px tall at 8px inset. */
     padding: var(--app-space-14) var(--app-space-4) var(--app-space-6);
   }
 
-  /*
-   * One edge for both blocks once they stack.
-   *
-   * `28ch` is the right measure for the role beside the writing, where its column is narrow; under
-   * it, it broke three lines short of the paragraphs and read as a ragged column. `rem` rather than
-   * `ch` because the two blocks are set at different ranks and `ch` would give them two edges.
-   */
-  .identity,
-  .bio {
-    max-width: 34rem;
+  /* The name and the statement sit one over the other, a short step apart. */
+  .identity {
+    margin-bottom: calc(var(--app-space-5) - var(--app-space-10));
   }
 
   /* Under the language and theme switches, fixed in the top corners. */
   .more {
     scroll-margin-top: var(--app-space-14);
-  }
-
-  .bio {
-    align-self: start;
   }
 
   .shadows {
@@ -579,15 +551,5 @@
 
   .zone {
     min-height: 0;
-  }
-
-  .skill {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'name'
-      'text'
-      'more';
-    gap: var(--app-space-2);
-    padding: var(--app-space-4);
   }
 }
