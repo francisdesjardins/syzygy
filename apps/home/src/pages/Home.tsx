@@ -215,16 +215,16 @@ export const Home = memo(() => {
             The skill's own mark, the X of its repository's icon: the stroke that agrees in ink,
             the one that crosses it in the accent.
           */}
-          <svg className={styles['skillMark']} viewBox="270 276 486 472" aria-hidden="true">
+          <svg className={styles['skillMark']} viewBox="0 0 24 24" aria-hidden="true">
             <g className={styles['skillMarkAgree']}>
-              <rect x="302" y="282" width="141" height="14" />
-              <polygon points="340,296 425,296 685,728 600,728" />
-              <rect x="581" y="728" width="141" height="14" />
+              <rect x="2" y="2" width="8" height="2" />
+              <polygon points="4,4 8,4 20,20 16,20" />
+              <rect x="14" y="20" width="8" height="2" />
             </g>
             <g className={styles['skillMarkDissent']}>
-              <rect x="619" y="282" width="131" height="16" />
-              <polygon points="642,298 700,298 383,725 323,725" />
-              <rect x="275" y="725" width="131" height="17" />
+              <rect x="14" y="2" width="8" height="2" />
+              <polygon points="17.2,4 19.8,4 6.8,20 4.2,20" />
+              <rect x="2" y="20" width="8" height="2" />
             </g>
           </svg>
           <a href="https://github.com/francisdesjardins/tenth-man">{t('home.skill.name')}</a>
