@@ -195,6 +195,44 @@ export const Home = memo(() => {
             description={t('home.work.dialog.description')}
           />
         </ul>
+        {/*
+          A skill of its own, with Bead as its example. It stands beside the eclipse and not in it:
+          an agent reads it, there is no surface to try, and the four names are the four shadows.
+        */}
+        <aside className={styles['skill']} aria-labelledby="skill-heading">
+          <h3 className={styles['skillName']} id="skill-heading">
+            {/*
+              The skill's own mark, the X of its repository's icon: the stroke that agrees in ink,
+              the one that crosses it in the accent.
+            */}
+            <svg className={styles['skillMark']} viewBox="270 276 486 472" aria-hidden="true">
+              <g className={styles['skillMarkAgree']}>
+                <rect x="302" y="282" width="141" height="14" />
+                <polygon points="340,296 425,296 685,728 600,728" />
+                <rect x="581" y="728" width="141" height="14" />
+              </g>
+              <g className={styles['skillMarkDissent']}>
+                <rect x="619" y="282" width="131" height="16" />
+                <polygon points="642,298 700,298 383,725 323,725" />
+                <rect x="275" y="725" width="131" height="17" />
+              </g>
+            </svg>
+            <a href="https://github.com/francisdesjardins/tenth-man">{t('home.skill.name')}</a>
+          </h3>
+          <div className={styles['skillText']}>
+            <p>{t('home.skill.description')}</p>
+            <p>{t('home.skill.bead')}</p>
+          </div>
+          <details className={styles['more']}>
+            <summary>{t('home.skill.exampleTitle')}</summary>
+            <p>{t('home.skill.example')}</p>
+            <p>
+              <a href="https://github.com/francisdesjardins/bead/blob/main/docs/decisions/0054-a-client-connects-the-loopbacks-names-to-the-loopback-itself-through-no-resolver-and-no-proxy.md#the-tenth-man">
+                {t('home.skill.record')}
+              </a>
+            </p>
+          </details>
+        </aside>
         <p className={styles['note']}>{t('home.expiry')}</p>
       </section>
     </main>

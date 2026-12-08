@@ -363,6 +363,83 @@
   border-radius: var(--app-radius-sm);
 }
 
+/* The skill beside the eclipse: drawn in outline on the page's own paper, so it reads as standing
+   apart from the four shadows rather than as a fifth one. */
+.skill {
+  display: grid;
+  grid-template-columns: minmax(11rem, 2fr) minmax(0, 7fr);
+  grid-template-areas:
+    'name text'
+    '. more';
+  align-items: start;
+  gap: var(--app-space-1) var(--app-space-6);
+  margin-top: var(--app-space-2);
+  padding: var(--app-space-4) var(--app-space-5);
+  border: 1px solid var(--app-divider);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-paper);
+  color: var(--app-text-secondary);
+}
+
+.skillName {
+  grid-area: name;
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-3);
+  margin: 0;
+  font-family: var(--app-font-mono);
+  font-size: var(--app-text-md);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.skillName a {
+  color: var(--app-text);
+  text-underline-offset: 0.2em;
+}
+
+.skillName a:focus-visible {
+  outline: 2px solid var(--app-ring);
+  outline-offset: 2px;
+  border-radius: var(--app-radius-sm);
+}
+
+.skillMark {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.skillMarkAgree {
+  fill: var(--app-text);
+}
+
+.skillMarkDissent {
+  fill: var(--app-flame);
+}
+
+.skillText {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  max-width: 76ch;
+  font-size: var(--app-text-sm);
+  line-height: var(--app-lh-relaxed);
+}
+
+.skillText p {
+  margin: 0;
+}
+
+.skill .more {
+  grid-area: more;
+}
+
+.skill .more a {
+  color: var(--app-flame);
+}
+
 .note {
   margin: var(--app-space-1) 0 0;
   font-family: var(--app-font-mono);
@@ -502,5 +579,15 @@
 
   .zone {
     min-height: 0;
+  }
+
+  .skill {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'name'
+      'text'
+      'more';
+    gap: var(--app-space-2);
+    padding: var(--app-space-4);
   }
 }

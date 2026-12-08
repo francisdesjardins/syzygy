@@ -32,6 +32,14 @@
         "demo": "Essayer la démo"
       }
     },
+    "skill": {
+      "name": "tenth-man",
+      "description": "Un skill d’agent open source, pour Claude Code, Codex et les autres agents qui lisent les skills. Un plan convenu dans une conversation en partage les angles morts, et demander au même agent « es-tu sûr ? » donne la même réponse. Un agent neuf, qui reçoit la proposition et le code mais pas la conversation, est donc tenu d’argumenter qu’elle est fausse. Chaque objection est vérifiée, puis acceptée ou refusée par écrit, et la décision reste la vôtre.",
+      "bead": "Dans Bead, chaque changement qui touche ses implantations TypeScript, C# et Rust y passe avant d’être construit : 58 de ses 60 décisions de conception gardent leur table d’objections et de réponses.",
+      "exampleTitle": "L’une d’elles",
+      "example": "Bead laisse un client envoyer son jeton sans TLS à un serveur sur la même machine, qu’il reconnaît à un nom comme localhost. L’agent dissident a trouvé la sortie que le plan avait manquée : un proxy configuré sur la machine. Le proxy par défaut de .NET prenait ces connexions avec leur en-tête Authorization, celui de Node aussi sous son réglage de proxy, et un jeton jugé sûr serait sorti de la machine en clair. Les connexions de Bead lui-même vers un tel hôte évitent maintenant tout proxy, et des tests en TypeScript et en C# le tiennent : un proxy configuré sur la machine ne reçoit rien.",
+      "record": "La décision 0054 et ses rondes"
+    },
     "method": {
       "title": "Comment Bead est fait : une expérience",
       "gates": "Bead est écrit en bonne partie par des agents d’IA. Ce que j’y apporte, ce sont les idées, les valeurs du projet et les décisions : ce que le protocole doit faire, ce qu’il refuse, et ce qui est assez solide pour être publié. Des garde-fous tiennent le reste : une spécification que les trois implantations jouent, un agent chargé de contredire chaque changement qui touche les trois langages, et des revues avant chaque nouvelle version. Je voulais voir jusqu’où cette façon de travailler peut mener un protocole en trois langages.",

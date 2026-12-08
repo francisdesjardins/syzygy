@@ -32,6 +32,14 @@
         "demo": "Try the demo"
       }
     },
+    "skill": {
+      "name": "tenth-man",
+      "description": "An open-source agent skill for Claude Code, Codex and other agents that read skills. A plan agreed on in one conversation shares that conversation’s blind spots, and asking the same agent “are you sure?” gets the same answer. So a fresh agent, given the proposal and the code but not the conversation, is bound to argue that it is wrong. Each objection is checked, then accepted or refused in writing, and the decision stays yours.",
+      "bead": "In Bead, every change that reaches across its TypeScript, C# and Rust implementations goes through it before it is built: 58 of its 60 design decisions keep their table of objections and answers.",
+      "exampleTitle": "One of them",
+      "example": "Bead lets a client send its token without TLS to a server on the same machine, which it recognises by a name such as localhost. The dissenting agent found the way out the plan had missed: a proxy set on the machine. .NET’s default proxy took those connections with their Authorization header, and so did Node’s under its proxy setting, so a token judged safe would have left the machine in clear text. Bead’s own connections to such a host now skip every proxy, and tests on the TypeScript and C# sides hold it: a proxy set on the machine receives nothing.",
+      "record": "Decision 0054 and its rounds"
+    },
     "method": {
       "title": "How Bead is made: an experiment",
       "gates": "Much of Bead is written by AI agents. What I bring is the ideas, the project’s values and the decisions: what the protocol should do, what it refuses, and what is solid enough to publish. Gates hold the rest: a specification all three implementations play, an agent whose job is to argue against every change that reaches across the languages, and reviews before each release. I wanted to see how far this way of working can carry a protocol in three languages.",
