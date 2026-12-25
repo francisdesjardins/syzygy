@@ -1,0 +1,4 @@
+# A browser that came once comes back over HTTPS, for six months. This host alone: neither its
+# subdomains nor the preload list, which takes months to leave.
+/*
+  Strict-Transport-Security: max-age=15552000
