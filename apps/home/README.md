@@ -34,16 +34,17 @@ sends every path it had here there.
 
 ## What it takes from the packages
 
-[`penumbra`](../../packages/penumbra) — both sheets, as a dependency, and `src/styles/tokens.skin.css`
-beside them is this site's own: eleven declarations, three typefaces and the eight colours a project
-paints itself with.
+[`penumbra`](../../packages/penumbra) — both sheets, as a dependency. Two are this site's own:
+`src/styles/tokens.overrides.css`, what it changes of the base or adds to it, and
+`src/styles/tokens.skin.css`, three typefaces and the eight colours a project paints itself with.
+`yarn check:layers` holds each token to its sheet.
 
-**Those three files are the palette, and there is no second one.** Nothing resolves these names
+**Those four files are the palette, and there is no second one.** Nothing resolves these names
 into a second representation — the stylesheets read them and that is all. `yarn check:literals`
 keeps it that way: a hexadecimal anywhere in `src/**/*.tsx` fails the check, because it would be a
 second palette starting — correct the day it was written, blind to the colour scheme, and invisible
 to `yarn check:contrast`, which measures the tokens. `yarn check:tokens:used` closes the other
-direction: every `var(--app-…)` this app spends has to name a token one of the three sheets
+direction: every `var(--app-…)` this app spends has to name a token one of the four sheets
 declares.
 
 `src/hooks/useTheme.ts` stamps `data-color-scheme` on `:root`, which is the attribute penumbra's

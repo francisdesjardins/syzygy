@@ -3023,6 +3023,7 @@ __metadata:
     typescript-7: "npm:typescript@7.0.2"
   bin:
     penumbra-contrast: ./scripts/check-contrast.mjs
+    penumbra-layers: ./scripts/check-layers.mjs
   languageName: unknown
   linkType: soft
 

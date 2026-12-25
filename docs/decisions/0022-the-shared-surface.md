@@ -26,6 +26,7 @@ A row with no gate in its third column would be a preference, per
 | The hoisting boundary     | `installConfig.hoistingLimits`           | `yarn constraints`, asymmetric and commented            |
 | Design tokens             | `penumbra`                               | `check-tokens.mjs`, both halves, both directions        |
 | Colour contrast           | `penumbra`                               | `penumbra-contrast`, 32 pairs × both schemes            |
+| Whose token it is         | `penumbra`                               | `penumbra-layers` — overrides and skin kept apart       |
 | The token tables          | `corona`                                 | `check-token-coverage.mjs` — every token is on a page   |
 | The API reference viewer  | `corona`                                 | antumbra's and umbra's smoke suites                     |
 | The way back to the site  | `corona`                                 | `yarn check:layout`                                     |

@@ -26,6 +26,11 @@ const RULES = [
     gate: 'penumbra-contrast, run by every consumer’s `yarn check` as well as this one’s.',
   },
   {
+    rule: 'A project changes a token in one place, its overrides.',
+    why: 'The cascade takes a restated token without a word, so a change made on purpose and a value copied by mistake read the same. The changes have a sheet of their own, between the base and the skin.',
+    gate: 'penumbra-layers, run by every project with a skin. It also refuses an override that repeats the value it is over.',
+  },
+  {
     rule: 'Every token is on a page somebody can read.',
     why: 'A token no page shows is invisible to everyone but the person who wrote it. Eleven of the forty-seven were, the day that check was added.',
     gate: 'corona’s check-token-coverage.mjs, which also holds the stacking group in ascending order.',
@@ -36,7 +41,7 @@ export function RulesPage() {
   return (
     <PageLayout
       title="Rules"
-      description="Five things this package promises, and the gate that fails when one stops being true. A rule without a gate is a preference."
+      description="Six things this package promises, and the gate that fails when one stops being true. A rule without a gate is a preference."
     >
       <ul className={styles['list']}>
         {RULES.map((entry) => {

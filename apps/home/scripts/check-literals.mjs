@@ -2,7 +2,7 @@
 /**
  * No colour in the TypeScript.
  *
- * This site's palette is `src/styles/tokens.skin.css` over penumbra's two sheets, and nothing else.
+ * This site's palette is its overrides and its skin over penumbra's two sheets, and nothing else.
  * A hexadecimal in a component is a second palette starting: it renders correctly the day it is
  * written, ignores the colour scheme, and is invisible to `yarn check:contrast`, which measures the
  * tokens.

@@ -13,6 +13,13 @@ Kept per [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), by date. No s
 > full original prose is in this file's git history, at commit ab066b7 and earlier.** New entries
 > go above this line, one line each.
 
+## 2026-12-25, a sheet for what a project overrides
+
+### Added
+
+- `tokens.overrides.css`, a convention: the sheet a project imports between the base and its skin, for what it changes or adds.
+- `penumbra-layers`, a bin that refuses a token restated in a skin, and an override that repeats the value under it.
+
 ## 2026-09-18, four things the specimen got wrong
 
 ### Fixed

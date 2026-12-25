@@ -27,7 +27,8 @@ agreement is `corona`'s `contract.ts`.
 
 **The palettes.** Each project's `tokens.skin.css` is eleven or twelve declarations — three faces
 and the brand. Colour is the half a project rewrites; the neutral half underneath is
-`penumbra/tokens.skin.base.css` and is shared. The seam is where the token files already put it.
+`penumbra/tokens.skin.base.css` and is shared; a project that changes some of it does so in a
+`tokens.overrides.css` of its own. The seam is where the token files already put it.
 
 **Twelve script names**, each with its reason in `yarn.config.cjs`. `type-check` runs two programs
 in a library and one in an app; `test:component` differs because antumbra has touch and focus

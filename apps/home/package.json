@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "comment-budget": "gnomon-comment-budget",
-    "check": "yarn type-check && yarn lint --deny-warnings && yarn format:check && yarn check:contrast && yarn check:literals && yarn check:head && yarn check:tokens:used && yarn comment-budget",
+    "check": "yarn type-check && yarn lint --deny-warnings && yarn format:check && yarn check:contrast && yarn check:layers && yarn check:literals && yarn check:head && yarn check:tokens:used && yarn comment-budget",
     "type-check": "node node_modules/typescript-7/bin/tsc --noEmit",
     "lint": "oxlint --type-aware",
     "lint:fix": "oxlint --type-aware --fix",
@@ -19,10 +19,11 @@
     "format:check": "oxfmt --check .",
     "test": "echo \"home: no-op — no test files yet\"",
     "verify:all": "yarn check && yarn build",
-    "check:contrast": "penumbra-contrast src/styles/tokens.skin.css",
+    "check:contrast": "penumbra-contrast src/styles/tokens.overrides.css src/styles/tokens.skin.css",
+    "check:layers": "penumbra-layers --overrides src/styles/tokens.overrides.css src/styles/tokens.skin.css",
     "check:literals": "node scripts/check-literals.mjs",
     "check:head": "node scripts/check-head.mjs",
-    "check:tokens:used": "gnomon-token-usage --declares ../../packages/penumbra/tokens.system.css ../../packages/penumbra/tokens.skin.base.css src/styles/tokens.skin.css -- src"
+    "check:tokens:used": "gnomon-token-usage --declares ../../packages/penumbra/tokens.system.css ../../packages/penumbra/tokens.skin.base.css src/styles/tokens.overrides.css src/styles/tokens.skin.css -- src"
   },
   "dependencies": {
     "corona": "workspace:^",

@@ -8,8 +8,8 @@
  *
  * Twelve values: three typefaces, the lockup rise, and the eight colours that are this project's.
  * Surfaces, text ranks, dividers, states, the four semantics, the scrim and the lift are the base's
- * and are not restated here — a project that restates one of them has forked it silently. Override
- * one by declaring it anyway, which is a deliberate act and reads as one.
+ * and are not restated here: a project that changes one does it in `tokens.overrides.css`, and
+ * `yarn check:layers` refuses it here.
  *
  * Two rules with teeth, carried in the token names so nobody has to read a comment to obey them:
  *

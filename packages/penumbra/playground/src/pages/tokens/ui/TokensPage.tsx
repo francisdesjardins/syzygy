@@ -86,7 +86,7 @@ export function TokensPage() {
         <Section
           id="neutrals"
           title="Neutrals"
-          description="tokens.skin.base.css — surfaces, text ranks and states, with no brand in them. A project that restates one of these has forked it silently."
+          description="tokens.skin.base.css — surfaces, text ranks and states, with no brand in them. A project that changes one does it in its own tokens.overrides.css."
         >
           <TokenSwatches tokens={NEUTRALS} />
         </Section>

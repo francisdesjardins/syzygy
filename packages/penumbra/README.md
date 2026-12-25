@@ -11,12 +11,43 @@ lift. What is left for a project to write is a typeface and eight colours.
 ```css
 @import 'penumbra/tokens.system.css';
 @import 'penumbra/tokens.skin.base.css';
-@import './tokens.skin.css'; /* yours */
+@import './tokens.overrides.css'; /* yours, if you change or add a token */
+@import './tokens.skin.css'; /* yours: the typefaces and the brand */
 ```
 
 Take the base or leave it. A project that wants none of it imports the system half alone and
-declares all 24 names itself; a project that wants most of it overrides one by declaring it anyway,
-which is a deliberate act and reads as one.
+declares all 24 names itself. A project that wants most of it changes the rest in
+`tokens.overrides.css`.
+
+## Overriding a token
+
+`tokens.overrides.css` is optional, and it is the project's. It holds what the project changes of
+either sheet and the tokens it adds to them, each with its reason beside it. The skin keeps the
+typefaces and the eight brand colours.
+
+```css
+/* tokens.overrides.css */
+:root {
+  /* the ground carries the accent's violet */
+  --app-bg: #f5f2f8;
+}
+
+:root[data-color-scheme='dark'] {
+  --app-bg: #0c0910;
+}
+```
+
+The dark block is needed: the base has a dark ground of its own, which a light override leaves in
+place.
+
+`penumbra-layers` reads the sheets and refuses a base or system token restated in the skin, an
+override that repeats penumbra's own value in the same scheme, and a typeface or a brand colour in
+the overrides.
+
+```bash
+penumbra-layers tokens.skin.css                                    # nothing overridden
+penumbra-layers --overrides tokens.overrides.css tokens.skin.css
+```
 
 ## Why the split has a gate
 
@@ -52,6 +83,7 @@ definition it does not own.
 
 ```bash
 penumbra-contrast tokens.skin.css             # the base, then your skin over it
+penumbra-contrast tokens.overrides.css tokens.skin.css   # with your overrides between them
 penumbra-contrast --no-base tokens.skin.css   # you replaced the base outright
 penumbra-contrast                             # the base alone; brand pairs do not apply
 ```
@@ -65,8 +97,8 @@ A palette. The base is a ground and a set of semantics — the colours a project
 losing anything it would have chosen. A brand is the opposite, and shipping one would make it the
 default nobody picked.
 
-The two skins in this repo are what is left after that subtraction: twelve declarations each, and
-they are nothing alike.
+The skins in this repo are what is left after that subtraction: eleven or twelve declarations each,
+and they are nothing alike.
 
 ## How this repo is run
 

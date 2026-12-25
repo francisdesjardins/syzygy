@@ -12,6 +12,7 @@
  * ```css
  * @import 'penumbra/tokens.system.css';
  * @import 'penumbra/tokens.skin.base.css';
+ * @import './tokens.overrides.css';  // yours, if any: what you change of these two, or add
  * @import './tokens.skin.css';       // yours: a typeface, and eight colours
  * ```
  *

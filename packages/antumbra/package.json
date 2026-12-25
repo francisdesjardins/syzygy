@@ -73,7 +73,7 @@
     "lint": "oxlint --type-aware",
     "lint:fix": "oxlint --type-aware --fix",
     "comment-budget": "gnomon-comment-budget",
-    "check": "yarn type-check && yarn lint --deny-warnings && yarn format:check && yarn check:contrast && yarn docs:check && yarn docs:examples && yarn doc-budget && yarn check:tokens:used && yarn comment-budget",
+    "check": "yarn type-check && yarn lint --deny-warnings && yarn format:check && yarn check:contrast && yarn check:layers && yarn docs:check && yarn docs:examples && yarn doc-budget && yarn check:tokens:used && yarn comment-budget",
     "build:moons": "node scripts/build-moons.mjs",
     "docs:examples": "gnomon-examples",
     "docs:examples:fix": "gnomon-examples --fix",
@@ -106,6 +106,7 @@
     "type-check:registry": "node node_modules/typescript-7/bin/tsc --noEmit -p tsconfig.registry.json",
     "story-ids": "node scripts/generate-story-ids.mjs && oxfmt src/__tests__/story-ids.d.ts playground/src/__tests__/story-ids.d.ts playground/src/pages/stories/model/story-loaders.ts",
     "check:contrast": "penumbra-contrast playground/src/app/styles/tokens.skin.css",
+    "check:layers": "penumbra-layers playground/src/app/styles/tokens.skin.css",
     "doc-budget": "gnomon-doc-budget",
     "check:tokens:used": "gnomon-token-usage --declares ../penumbra/tokens.system.css ../penumbra/tokens.skin.base.css playground/src/app/styles/tokens.skin.css -- playground/src src"
   },

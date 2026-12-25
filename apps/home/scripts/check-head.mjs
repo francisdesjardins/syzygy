@@ -24,6 +24,7 @@ const en = JSON.parse(readFileSync('src/i18n/translations/en/common.json', 'utf8
 const fr = JSON.parse(readFileSync('src/i18n/translations/fr/common.json', 'utf8'));
 const sheets = [
   readFileSync(createRequire(import.meta.url).resolve('penumbra/tokens.skin.base.css'), 'utf8'),
+  readFileSync('src/styles/tokens.overrides.css', 'utf8'),
   readFileSync('src/styles/tokens.skin.css', 'utf8'),
 ];
 

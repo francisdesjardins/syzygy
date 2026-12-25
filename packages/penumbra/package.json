@@ -17,7 +17,8 @@
     "directory": "packages/penumbra"
   },
   "bin": {
-    "penumbra-contrast": "./scripts/check-contrast.mjs"
+    "penumbra-contrast": "./scripts/check-contrast.mjs",
+    "penumbra-layers": "./scripts/check-layers.mjs"
   },
   "workspaces": [
     "playground"
@@ -25,7 +26,8 @@
   "files": [
     "tokens.system.css",
     "tokens.skin.base.css",
-    "scripts/check-contrast.mjs"
+    "scripts/check-contrast.mjs",
+    "scripts/check-layers.mjs"
   ],
   "type": "module",
   "sideEffects": [
@@ -45,9 +47,10 @@
     "lint": "oxlint --type-aware",
     "format:check": "oxfmt --check .",
     "comment-budget": "gnomon-comment-budget",
-    "check": "yarn type-check && yarn lint --deny-warnings && yarn format:check && node scripts/check-tokens.mjs && node scripts/check-contrast.mjs && yarn check:contrast && yarn check:tokens:used && yarn comment-budget",
+    "check": "yarn type-check && yarn lint --deny-warnings && yarn format:check && node scripts/check-tokens.mjs && node scripts/check-contrast.mjs && yarn check:contrast && yarn check:layers && yarn check:tokens:used && yarn comment-budget",
     "test": "echo \"penumbra: no-op — the package is two stylesheets; its contract is asserted by check (check-tokens, penumbra-contrast) and its demo by check:layout\"",
     "check:contrast": "node scripts/check-contrast.mjs playground/src/app/styles/tokens.skin.css && node scripts/check-contrast.mjs playground/src/app/styles/skins/tint.css && node scripts/check-contrast.mjs --no-base playground/src/app/styles/skins/replaced.css",
+    "check:layers": "node scripts/check-layers.mjs playground/src/app/styles/tokens.skin.css && node scripts/check-layers.mjs playground/src/app/styles/skins/tint.css",
     "check:tokens:used": "gnomon-token-usage --declares tokens.system.css tokens.skin.base.css playground/src/app/styles/tokens.skin.css -- playground/src"
   },
   "devDependencies": {
