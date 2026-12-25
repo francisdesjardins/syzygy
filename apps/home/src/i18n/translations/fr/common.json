@@ -1,7 +1,7 @@
 {
   "home": {
     "name": "Francis Desjardins",
-    "statement": "Je conçois et je construis ce qui se tient entre un client et un serveur : des protocoles de communication, des couches client-serveur en temps réel, des interfaces entre processus, et les bancs d’essai qui les tiennent. J’écris du code depuis le secondaire, et j’en vis depuis 2000.",
+    "statement": "J’aime ce qui se passe entre un client et un serveur : les protocoles, le temps réel, et les bancs d’essai qui montrent si ça tient. J’en ai fait mon travail pendant des années. J’y reviens maintenant par des projets personnels, dont Bead, écrit en bonne partie par des agents d’IA.",
     "expiry": "... toujours en développement actif",
     "practice": {
       "title": "Comment je travaille",
@@ -68,7 +68,7 @@
       "title": "Francis Desjardins : protocoles de communication et couches client-serveur",
       "description": "Protocoles de communication, couches client-serveur en temps réel et les bancs d’essai qui les tiennent, par Francis Desjardins : Bead, tenth-man et trois bibliothèques sans framework.",
       "ogTitle": "Francis Desjardins : protocoles de communication et couches client-serveur",
-      "ogDescription": "Je conçois et je construis ce qui se tient entre un client et un serveur : des protocoles de communication, des couches client-serveur en temps réel, des interfaces entre processus, et les bancs d’essai qui les tiennent."
+      "ogDescription": "J’aime ce qui se passe entre un client et un serveur : les protocoles, le temps réel, et les bancs d’essai qui montrent si ça tient. J’en ai fait mon travail pendant des années. J’y reviens maintenant par des projets personnels, dont Bead, écrit en bonne partie par des agents d’IA."
     },
     "notFound": {
       "title": "Page introuvable : Francis Desjardins"

@@ -1,7 +1,7 @@
 {
   "home": {
     "name": "Francis Desjardins",
-    "statement": "I design and build what sits between a client and a server: communication protocols, real-time client-server layers, interfaces between processes, and the test benches that hold them. Writing code since high school, for a living since 2000.",
+    "statement": "I like what happens between a client and a server: the protocols, the real-time side, and the test benches that show whether it holds. For years it was my job. I come back to it now through personal projects, among them Bead, much of it written by AI agents.",
     "expiry": "... still under active development",
     "practice": {
       "title": "How I work",
@@ -68,7 +68,7 @@
       "title": "Francis Desjardins: communication protocols and client-server layers",
       "description": "Communication protocols, real-time client-server layers and the test benches that hold them, by Francis Desjardins: Bead, tenth-man and three framework-free libraries.",
       "ogTitle": "Francis Desjardins: communication protocols and client-server layers",
-      "ogDescription": "I design and build what sits between a client and a server: communication protocols, real-time client-server layers, interfaces between processes, and the test benches that hold them."
+      "ogDescription": "I like what happens between a client and a server: the protocols, the real-time side, and the test benches that show whether it holds. For years it was my job. I come back to it now through personal projects, among them Bead, much of it written by AI agents."
     },
     "notFound": {
       "title": "Page not found: Francis Desjardins"
