@@ -1,0 +1,103 @@
+/* The home page's two columns, sharing one middle: what happened and the way out, then the cat. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--app-space-12) var(--app-space-10);
+  min-height: 100dvh;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--app-space-14) var(--app-space-8);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-5);
+}
+
+.heading {
+  max-width: 12em;
+  font-family: var(--app-font-display);
+  font-size: clamp(var(--app-text-2xl), 4.6vw, var(--app-text-3xl));
+  font-weight: 600;
+  line-height: var(--app-lh-tight);
+  letter-spacing: var(--app-tracking-tight);
+  text-wrap: balance;
+}
+
+.reason {
+  max-width: var(--app-measure);
+  font-size: var(--app-text-lg);
+  line-height: var(--app-lh-body);
+  text-wrap: pretty;
+  color: var(--app-text-secondary);
+}
+
+.home {
+  display: inline-block;
+  padding: var(--app-space-2) 0;
+  font-size: var(--app-text-lg);
+  text-underline-offset: 0.2em;
+  color: var(--app-accent);
+}
+
+.eclipse {
+  justify-self: center;
+  width: min(100%, 25rem);
+  margin: 0;
+}
+
+.eclipse svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.eclipse figcaption {
+  margin-top: var(--app-space-4);
+  font-size: var(--app-text-sm);
+  font-style: italic;
+  text-align: center;
+  color: var(--app-text-tertiary);
+}
+
+.sun {
+  fill: var(--app-flame);
+}
+
+.cat {
+  fill: var(--app-umbra);
+}
+
+/* The one movement: the moon is a dark disc until it opens its eyes. */
+.eyes {
+  fill: var(--app-umbra-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: open var(--app-slow) var(--app-ease-out) var(--app-slow) backwards;
+}
+
+@keyframes open {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyes {
+    animation: none;
+  }
+}
+
+@media (max-width: 899.95px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    padding: var(--app-space-14) var(--app-space-4) var(--app-space-10);
+  }
+
+  .eclipse {
+    width: min(70%, 18rem);
+  }
+}

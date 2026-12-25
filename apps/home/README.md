@@ -24,10 +24,11 @@ here alone produces the home with no playgrounds under it.
 **A destination name is carried in four places** — the table in `deploy.mjs`, the rule in
 `public/_redirects`, the dev rewrite in `vite.config.ts`, and the link on the page. They move
 together or not at all, and `yarn check:capabilities` at the root is what holds them to each other
-in both directions. Missing one does not give a 404: the SPA fallback answers with this app's own
-document, and the sub-site quietly serves the wrong page under a URL that promised something else.
+in both directions. Missing one answers a link to that playground with the not-found page.
 
-This app has exactly one route of its own, `/`. Everything else it answers for is a playground.
+This app has two documents: `/`, from `index.html`, and the not-found page, from `404.html`, which
+Cloudflare Pages serves with a 404 for every path no file and no rule takes. Everything else it
+answers for is a playground.
 Bead, its page and its demo, lives at its own domain, https://beadproto.dev/; `public/_redirects`
 sends every path it had here there.
 

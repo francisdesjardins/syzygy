@@ -57,12 +57,21 @@
       "email": "me@francisdesjardins.ca"
     }
   },
+  "notFound": {
+    "title": "There is no page at this address",
+    "reason": "The link may be old or mistyped. The rest of the site starts from the home page.",
+    "home": "Go to the home page",
+    "eclipse": "An eclipse, by one of the cats."
+  },
   "seo": {
     "home": {
       "title": "Francis Desjardins: communication protocols and client-server layers",
       "description": "Communication protocols, real-time client-server layers and the test benches that hold them, by Francis Desjardins: Bead, tenth-man and three framework-free libraries.",
       "ogTitle": "Francis Desjardins: communication protocols and client-server layers",
       "ogDescription": "I design and build what sits between a client and a server: communication protocols, real-time client-server layers, interfaces between processes, and the test benches that hold them."
+    },
+    "notFound": {
+      "title": "Page not found: Francis Desjardins"
     }
   }
 }

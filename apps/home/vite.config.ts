@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import type { ViteDevServer } from 'vite';
@@ -6,13 +8,12 @@ import type { ViteDevServer } from 'vite';
  * Every folder the deploy fills with a build of its own: each playground.
  *
  * Each playground is its own build, dropped into `public/playground/<capability>/` by the deploy. A
- * request for the bare directory has to reach that build's `index.html`; without this it falls
- * through to the SPA, which renders the home instead — the same silent wrong answer the
- * `_redirects` rules exist to prevent, one layer earlier.
+ * request for the bare directory has to reach that build's `index.html`; without this it answers
+ * 404, as the host does without the `_redirects` rules.
  *
  * The names here are capabilities, not libraries: `dialog`, `boot` and `design` outlive whatever the
  * packages behind them are called. **The list has to grow with `PLAYGROUNDS` in `deploy.mjs`** — a
- * folder missing here is served the home page instead of its build, which looks like a routing bug
+ * folder missing here answers 404 instead of its build, which looks like a routing bug
  * in the playground and is not one.
  */
 const BUILT_FOLDERS: readonly string[] = [
@@ -38,11 +39,17 @@ const playgroundRewrites = {
 
 export default defineConfig({
   plugins: [react(), playgroundRewrites],
+  // Two documents and no router: an address neither names answers 404 here as it does on the host.
+  appType: 'mpa',
   build: {
     target: 'es2024',
     minify: 'oxc',
     sourcemap: false,
     rolldownOptions: {
+      input: {
+        index: fileURLToPath(new URL('index.html', import.meta.url)),
+        404: fileURLToPath(new URL('404.html', import.meta.url)),
+      },
       output: {
         manualChunks(id: string): string | undefined {
           if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {

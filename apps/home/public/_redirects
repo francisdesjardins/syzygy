@@ -6,10 +6,10 @@
 # bootstrapper's at /playground/boot and the design system's at /playground/design.
 #
 # A rule here pointing at a directory the deploy does not fill is worse than no rule: the request
-# resolves to nothing, falls through to the SPA, and the visitor is handed the home page under a
-# URL that promised something else. The list below and the table in deploy.mjs say the same thing
+# resolves to nothing, and the visitor is handed the not-found page under a URL that promised
+# something else. The list below and the table in deploy.mjs say the same thing
 # and are the same length — which `yarn check:capabilities` now holds, after this file was left a
-# capability short and the third playground was served the home page under its own URL.
+# capability short and the third playground answered with another page under its own URL.
 /playground/dialog/ /playground/dialog/index.html 200
 /playground/boot/ /playground/boot/index.html 200
 /playground/design/ /playground/design/index.html 200
@@ -30,9 +30,9 @@
 # The bootstrapper's playground was served under the library's name before the capability paths
 # existed. Kept so links already in the wild survive, and a crawler carries what it knew of the old
 # address to the new one; both forms, because only the trailing-slash one would otherwise match and
-# the bare path would fall through to the SPA.
+# the bare path would answer 404.
 /playground/antumbra /playground/boot/ 301
 /playground/antumbra/* /playground/boot/:splat 301
 
-# SPA fallback for everything else
-/* /index.html 200
+# Every other path is answered by the built `404.html`, with a 404. ! A `/* /index.html 200` here
+# would answer each of them with the home page and a 200 instead.

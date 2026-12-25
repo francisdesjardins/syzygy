@@ -5,8 +5,7 @@
   point at, and each is a built, documented site of its own.
 
   This site has one route of its own, `/`. Everything else listed here is a playground; a URL added
-  by hand that nothing answers for falls through to the SPA and offers a crawler the landing page
-  under a second address. A page's English is its bare address and its French its `?lng=fr`, so a
+  by hand that nothing answers for is a 404. A page's English is its bare address and its French its `?lng=fr`, so a
   crawler reads each language once. Bead, its page and its demo, is at https://beadproto.dev/,
   whose own sitemap lists it.
 -->

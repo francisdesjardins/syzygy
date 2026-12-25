@@ -57,12 +57,21 @@
       "email": "me@francisdesjardins.ca"
     }
   },
+  "notFound": {
+    "title": "Il n’y a pas de page à cette adresse",
+    "reason": "Le lien est peut-être ancien ou mal tapé. Tout le reste du site part de l’accueil.",
+    "home": "Aller à l’accueil",
+    "eclipse": "Une éclipse, par l’un des chats."
+  },
   "seo": {
     "home": {
       "title": "Francis Desjardins : protocoles de communication et couches client-serveur",
       "description": "Protocoles de communication, couches client-serveur en temps réel et les bancs d’essai qui les tiennent, par Francis Desjardins : Bead, tenth-man et trois bibliothèques sans framework.",
       "ogTitle": "Francis Desjardins : protocoles de communication et couches client-serveur",
       "ogDescription": "Je conçois et je construis ce qui se tient entre un client et un serveur : des protocoles de communication, des couches client-serveur en temps réel, des interfaces entre processus, et les bancs d’essai qui les tiennent."
+    },
+    "notFound": {
+      "title": "Page introuvable : Francis Desjardins"
     }
   }
 }

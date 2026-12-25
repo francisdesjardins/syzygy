@@ -13,8 +13,7 @@
  * nothing here fills a folder for it.
  *
  * **Missing from any one of them fails silently, and in the same direction.** A request for a
- * playground with no rule falls through to the SPA, which answers 200 with the home page — so the
- * visitor gets a page that is not a 404 under a URL that promised something else. It happened
+ * playground with no rule is answered by the not-found page, under a URL a link promised. It happened
  * twice while the third playground was being added: once in the dev middleware, once in
  * `_redirects`, and neither showed up in a build, a type-check or a lint.
  *
@@ -113,7 +112,7 @@ for (const [where, found, expected] of sources) {
   });
   if (missing.length > 0) {
     failures.push(
-      `${where} does not name: /${missing.join('/, /')}/.\n  A request for one of those falls through to the SPA, which answers 200 with the home page.`
+      `${where} does not name: /${missing.join('/, /')}/.\n  A request for one of those is answered by the not-found page.`
     );
   }
   if (extra.length > 0) {

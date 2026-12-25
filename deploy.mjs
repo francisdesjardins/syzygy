@@ -24,10 +24,9 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
  *
  * Four things carry each destination and they move together or not at all: this table, the rule in
  * `apps/home/public/_redirects`, the dev-server rewrite in `apps/home/vite.config.ts`, and the link
- * on the home page itself. Missing one does not give a 404 — the SPA fallback hands back its own
- * document, which routes nowhere, and the sub-site quietly serves the wrong page. This table is the
- * source the other three are held to, by `yarn check:capabilities`, the drawer's links in corona's
- * `PLAYGROUNDS` with them.
+ * on the home page itself. Missing one answers that playground's link with the not-found page. This
+ * table is the source the other three are held to, by `yarn check:capabilities`, the drawer's links
+ * in corona's `PLAYGROUNDS` with them.
  */
 const PLAYGROUNDS = [
   { workspace: 'antumbra', capability: 'dialog', label: 'the dialog manager' },
@@ -358,9 +357,8 @@ async function main() {
 
     // `build:file`, never `build`. The `:file` variant is what makes the bundle relocatable:
     // relative asset URLs and the route in the hash. A plain build writes absolute `/assets/…`
-    // paths, every one of which 404s under the playground's own folder — and the SPA fallback
-    // answers each 404 with the home page's HTML, so the failure arrives as a blank sub-site
-    // rather than as an error anyone can read.
+    // paths, every one of which 404s under the playground's own folder, and the sub-site
+    // arrives blank.
     await step(
       `${icon.build} Building ${c.yellow}${workspace}${c.reset}'s playground (${label})...`,
       {

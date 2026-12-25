@@ -75,6 +75,12 @@ for (const [pattern, what, key] of PAIRS) {
   agree(tag(pattern, what), { expected: en.seo.home[key], what: `${what} and seo.home.${key}` });
 }
 
+const notFound = /<title>([\s\S]*?)<\/title>/.exec(readFileSync('404.html', 'utf8'));
+agree(notFound === null ? '(none)' : squash(notFound[1]), {
+  expected: en.seo.notFound.title,
+  what: "404.html's <title> and seo.notFound.title",
+});
+
 /** A key present in one language and blank in the other is a page that is half translated. */
 for (const key of ['title', 'description', 'ogTitle', 'ogDescription']) {
   const value = fr.seo.home[key];
