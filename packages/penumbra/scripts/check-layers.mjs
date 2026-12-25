@@ -22,8 +22,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** The names a project paints itself with, and its typefaces: the skin's, wherever they are found. */
 const SKIN = /^--app-((primary|accent|flame|ring|glow)\b|font-)/;
 
-/** A dark block, by the attribute or by the system's preference where the attribute is absent. */
-const DARK = /\[data-color-scheme='dark'\]|:not\(\[data-color-scheme\]\)/;
+/**
+ * The scheme a block paints. The base has no block for the system's own dark, so a project that
+ * paints it states the base's dark values again there, and repeats nothing.
+ */
+const schemeOf = (selector) => {
+  if (selector.includes(':not([data-color-scheme])')) {
+    return 'system dark';
+  }
+  return selector.includes("[data-color-scheme='dark']") ? 'dark' : 'light';
+};
 
 const declarationsOf = (path) => {
   const css = readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -32,7 +40,7 @@ const declarationsOf = (path) => {
       return {
         name,
         value: value.replace(/\s+/g, ' ').trim(),
-        scheme: DARK.test(selector) ? 'dark' : 'light',
+        scheme: schemeOf(selector),
       };
     });
   });
