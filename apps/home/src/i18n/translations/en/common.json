@@ -13,7 +13,7 @@
     },
     "work": {
       "title": "What's running",
-      "description": "Four pieces you can try. Their names come from an eclipse: the beads of light that break through at its edge, and the three shadows it casts. Each one documents what it refuses to do.",
+      "description": "Pieces you can try. Their names come from an eclipse: the beads of light that break through at its edge, and the three shadows it casts. Each one documents what it refuses to do.",
       "dialog": {
         "name": "antumbra",
         "description": "Dialog manager on the native top layer. Zero shipped UI: the renderer stays yours. React, Solid and vanilla bindings."
@@ -24,7 +24,7 @@
       },
       "designSystem": {
         "name": "penumbra",
-        "description": "The design system all four playgrounds wear — and the page that takes it apart, one layer at a time."
+        "description": "A design system with no brand in it: scale, rhythm, motion and neutral colours. A project adds its typeface and its colours, as this site did. Its page takes it apart one layer at a time."
       },
       "bead": {
         "name": "Bead",
